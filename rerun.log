@@ -1,0 +1,20 @@
+nohup: ignoring input
+solver command: simpleFoam | parallel cases: 12
+
+[coarse] 2 of 14 cases to run
+  [   1/2] case_0026 ok                       8.8s   elapsed    0.1 min   eta    0.1 min
+  [   2/2] case_0037 ok                      17.8s   elapsed    0.3 min   eta    0.0 min
+
+[fine] 12 of 14 cases to run
+  [   1/12] case_0203 ok                    1118.2s   elapsed   18.6 min   eta  205.0 min
+  [   2/12] case_0202 ok                    1177.1s   elapsed   19.6 min   eta   98.1 min
+  [   3/12] case_0165 ok                    1378.4s   elapsed   23.0 min   eta   68.9 min
+  [   4/12] case_0047 ok                    1525.6s   elapsed   25.4 min   eta   50.9 min
+  [   5/12] case_0106 ok                    1558.7s   elapsed   26.0 min   eta   36.4 min
+  [   6/12] case_0177 ok                    1839.5s   elapsed   30.7 min   eta   30.7 min
+  [   7/12] case_0222 ok                    1853.7s   elapsed   30.9 min   eta   22.1 min
+  [   8/12] case_0162 ok                    1860.1s   elapsed   31.0 min   eta   15.5 min
+  [   9/12] case_0146 ok                    1861.7s   elapsed   31.0 min   eta   10.3 min
+  [  10/12] case_0172 ok                    1861.7s   elapsed   31.0 min   eta    6.2 min
+  [  11/12] case_0190 ok                    1873.2s   elapsed   31.2 min   eta    2.8 min
+  [  12/12] case_0042 ok                    1901.8s   elapsed   31.7 min   eta    0.0 min

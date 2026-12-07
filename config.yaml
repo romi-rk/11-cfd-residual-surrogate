@@ -1,0 +1,94 @@
+# Central configuration for the whole pipeline.
+# Paths are relative to the repository root.
+
+paths:
+  design: data/design.csv
+  cases: cases
+  dataset: data/dataset.npz
+  demo_dataset: data/dataset_demo.npz
+  results: results
+
+# ----------------------------------------------------------------------------
+# Design of experiments (Latin hypercube over geometry and flow condition)
+# NACA 4 digit: m = max camber, p = camber position, t = thickness (chord units)
+# ----------------------------------------------------------------------------
+design:
+  n_samples: 240
+  seed: 42
+  ranges:
+    m: [0.0, 0.06]
+    p: [0.2, 0.6]
+    t: [0.08, 0.20]
+    alpha_deg: [-2.0, 8.0]
+    log10_re: [5.5, 6.5]
+
+# ----------------------------------------------------------------------------
+# Mesh levels. "fine" is the high fidelity truth, "coarse" is the cheap
+# low fidelity solution used as input for the multi fidelity residual model.
+# ----------------------------------------------------------------------------
+mesh_common:
+  radius: 40.0      # C grid radius in chords (15 gave +38 drag counts at 10 deg, 40 gave +13)
+  x_out: 40.0       # outlet position in chords
+  x_split: 0.3      # where the leading edge block ends on the surface
+  outer_shift: 1.0  # upstream offset of the outer corners of the leading edge block
+  span: 0.1         # extrusion depth (2D, one cell)
+  wake_out_dy: 0.01 # wake line cell height at the outlet (relaxed from the wall spacing)
+
+mesh_levels:
+  fine:
+    n_le: 80
+    n_upper: 90
+    n_lower: 90
+    n_wake: 95
+    n_normal: 125
+    yplus: 1.0
+    ds_le: 0.002
+    ds_te: 0.002
+    n_iter: 4000
+  coarse:
+    n_le: 30
+    n_upper: 30
+    n_lower: 30
+    n_wake: 35
+    n_normal: 45
+    yplus: 30.0
+    ds_le: 0.008
+    ds_te: 0.008
+    n_iter: 1500
+
+solver:
+  function_objects: true        # forceCoeffs history; set false only if your build crashes on them
+  turbulence_intensity: 0.001   # free stream turbulence intensity
+  nut_ratio: 1.0                # free stream eddy viscosity ratio nut/nu
+  n_jobs: 4                     # cases run at the same time (set to your core count)
+  average_last: 200             # iterations averaged for Cl, Cd
+  converged_tol_hf: 0.003       # max std of Cl over the averaging window, fine mesh
+  converged_tol_lf: 0.006       # coarse mesh: small stable limit cycles are accepted
+
+# ----------------------------------------------------------------------------
+# Targets
+# ----------------------------------------------------------------------------
+targets:
+  n_cp_stations: 50   # Cp is interpolated to this many x/c stations per side
+  panel_n: 160        # panels for the inviscid panel method (third fidelity)
+
+# ----------------------------------------------------------------------------
+# Machine learning
+# ----------------------------------------------------------------------------
+ml:
+  test_fraction: 0.2
+  split_seed: 0
+  seeds: [0, 1, 2]
+  train_sizes: [24, 48, 96, 0]      # 0 means "all available training cases"
+  hidden: [128, 128, 128]
+  epochs: 3000
+  lr: 0.002
+  weight_decay: 1.0e-6
+  patience: 400
+  n_refs_train: 4                   # reference partners per training case
+  n_refs_test: 3                    # references averaged at prediction time
+  lowfi_source: coarse              # coarse | panel
+  scalar_weight: 0.25               # loss share of Cl and of Cd (Cp gets the rest)
+  selection_criteria: [random, param_nearest, geometry_nearest, lowfi_nearest, kmeans_pool, random_pool]
+  pool_size: 12                     # size of the reference pool for kmeans_pool / random_pool
+  selection_train_sizes: [48, 0]

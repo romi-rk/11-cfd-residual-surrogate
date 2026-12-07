@@ -1,0 +1,20 @@
+[
+  {
+    "alpha": 0.0,
+    "Cl": 2.986391392334996e-07,
+    "Cd": 0.008134527261525,
+    "Cl_ref": 0.0,
+    "Cd_ref": 0.00809,
+    "converged": true,
+    "source": "forceCoeffs"
+  },
+  {
+    "alpha": 10.0,
+    "Cl": 1.04884783881,
+    "Cd": 0.013761082504785001,
+    "Cl_ref": 1.0778,
+    "Cd_ref": 0.01236,
+    "converged": true,
+    "source": "forceCoeffs"
+  }
+]

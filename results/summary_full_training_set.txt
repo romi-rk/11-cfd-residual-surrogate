@@ -1,0 +1,8 @@
+method                         Cl MAE  Cd MAE [counts]  Cp RMSE
+Gaussian process               0.0030              1.8   0.0059
+reference residual             0.0031              1.4   0.0075
+multi fidelity residual        0.0047              2.2   0.0086
+direct MLP                     0.0044              1.8   0.0134
+MLP with LF input              0.0053              2.6   0.0149
+coarse CFD alone               0.0217             36.3   0.0212
+nearest reference (no ML)      0.0908              7.0   0.1036

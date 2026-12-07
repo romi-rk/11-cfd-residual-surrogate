@@ -1,0 +1,8 @@
+# simulation output (large); keep only the scripts and the summary results
+cases/
+data/*.npz
+data/dataset_report.csv
+__pycache__/
+*.pyc
+.venv/
+results/demo/
